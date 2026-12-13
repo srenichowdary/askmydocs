@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What do traditional career guidance systems lack?",
+    "expected": "personalization"
+  },
+  {
+    "question": "Which model does Sankalp use for semantic matching?",
+    "expected": "Sentence-BERT"
+  },
+  {
+    "question": "Which method is used for sentiment analysis?",
+    "expected": "VADER"
+  },
+  {
+    "question": "Which languages does the voice assistant support?",
+    "expected": "Kannada"
+  },
+  {
+    "question": "How many participant profiles were used in evaluation?",
+    "expected": "160 participant"
+  },
+  {
+    "question": "What was the Top-1 Hit Rate?",
+    "expected": "77.5"
+  },
+  {
+    "question": "What was the Top-3 Hit Rate?",
+    "expected": "90.5"
+  },
+  {
+    "question": "What is the average response time?",
+    "expected": "1.25"
+  },
+  {
+    "question": "Who won the last cricket world cup?",
+    "expected": null
+  },
+  {
+    "question": "What is a data scientist's salary in the USA?",
+    "expected": null
+  }
+]

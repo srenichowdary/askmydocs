@@ -1,0 +1,12 @@
+streamlit
+chromadb
+sentence-transformers
+rank-bm25
+pypdf
+python-docx
+requests
+pytest
+fastapi
+uvicorn
+python-multipart
+python-dotenv
