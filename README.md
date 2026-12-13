@@ -77,13 +77,6 @@ Run the evaluation:
 python -m eval.run_eval
 ```
 
-## Current Limitations
-
-- No OCR support.
-- Limited handling of tables and structured content.
-- No separate user-level document isolation.
-- Retrieval evaluation requires broader testing across diverse documents and queries.
-
 ## Future Improvements
 
 - OCR and improved table extraction.
