@@ -1,32 +1,92 @@
 # AskMyDocs
 
-Ask questions about your documents and get cited answers (RAG, version 1).
+Ask questions about your documents and get cited answers using Retrieval-Augmented Generation (RAG).
 
-**Flow:** upload → chunk → embed → ChromaDB.
-Question → vector + BM25 → rank fusion → reranking → Groq LLM → answer with sources.
+**AskMyDocs** is a document-based question-answering application that retrieves relevant information from uploaded documents and generates answers with supporting sources.
 
-## Run
-Needs Python 3.10+ and a [Groq API key](https://console.groq.com/keys).
+## Architecture
 
-    python -m venv venv
-    venv\Scripts\activate        # Mac/Linux: source venv/bin/activate
-    pip install -r requirements.txt
-    streamlit run app.py
+Document processing: Upload → Chunking → Embeddings → ChromaDB
 
-Create a `.env` file containing `GROQ_API_KEY=your_key_here`.
+Retrieval pipeline: Question → Vector Search + BM25 → Rank Fusion → Cross-Encoder Reranking → Groq LLM → Answer with Sources
 
-API: `uvicorn api.main:app --reload`, then open http://127.0.0.1:8000/docs
+## Tech Stack
 
-## Early results
-8 answerable questions on one research paper, "Sankalp: AI-Powered Career Guidance System".
+- Python
+- Streamlit
+- FastAPI
+- ChromaDB
+- BM25
+- Sentence Transformers
+- Cross-Encoder Reranking
+- Groq LLM
 
-| Method | Hit@4 | MRR@4 | Avg search time |
-|---|---|---|---|
-| Vector | 0.62 | 0.42 | 0.02 s |
-| Hybrid | 1.00 | 0.52 | 0.02 s |
-| Hybrid + rerank | 1.00 | 0.84 | 1.40 s |
+## Getting Started
 
-To reproduce, add that PDF in the app, stop it, then run `python -m eval.run_eval`.
+**Requirements:** Python 3.10+ and a [Groq API key](https://console.groq.com/keys).
 
-## Limits
-No OCR or table handling, no separate data per user. Small test set.
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+```bash
+# Windows
+venv\Scripts\activate
+
+# macOS/Linux
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_key_here
+```
+
+Run the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+### API
+
+Start the FastAPI server:
+
+```bash
+uvicorn api.main:app --reload
+```
+
+API documentation: http://127.0.0.1:8000/docs
+
+## Evaluation
+
+The project includes an evaluation pipeline to assess retrieval quality using metrics such as Hit@K and Mean Reciprocal Rank (MRR).
+
+Run the evaluation:
+
+```bash
+python -m eval.run_eval
+```
+
+## Current Limitations
+
+- No OCR support.
+- Limited handling of tables and structured content.
+- No separate user-level document isolation.
+- Retrieval evaluation requires broader testing across diverse documents and queries.
+
+## Future Improvements
+
+- OCR and improved table extraction.
+- User-level data isolation.
+- Expanded evaluation across diverse document collections.
+- Improved retrieval and response quality.
